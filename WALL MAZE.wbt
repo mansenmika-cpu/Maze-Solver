@@ -1,0 +1,289 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.004522197559793888 0.9999782258706119 -0.004805987296463014 1.5090056146634288
+  position -1.3734721491340043 -1.888991723311832 18.237006352345766
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 0.229602 -3.26191 -1.11022e-15
+  floorSize 10 13
+  floorTileSize 1 1
+}
+Wall {
+  translation 3.99025 -1.29345 0
+  name "wall2"
+  size 0.5 7 1
+}
+Wall {
+  translation 0.228993 2.39896 1.38556e-13
+  name "wall1"
+  size 8 0.5 1
+}
+Wall {
+  translation 2.73485 -5.03842 0
+  name "wall3"
+  size 3 0.5 1
+}
+Wall {
+  translation 1.48327 -6.52197 0
+  name "wall4"
+  size 0.5 2.5 1
+}
+Wall {
+  translation -1.02262 -8.02248 7.10543e-15
+  name "wall5"
+  size 5.5 0.5 1
+}
+Wall {
+  translation -3.53365 -2.81993 -3.33955e-13
+  name "wall6"
+  size 0.5 10 1
+}
+Wall {
+  translation 0.2302 -0.0635038 -7.10543e-14
+  name "wall7"
+  size 3 0.5 1
+}
+Wall {
+  translation 1.4891 -1.30377 0
+  name "wall8"
+  size 0.5 2 1
+}
+Wall {
+  translation 0.239335 -2.55536 0
+  name "wall9"
+  size 3 0.5 1
+}
+Wall {
+  translation -1.00774 -4.30181 0
+  name "wall10"
+  size 0.5 3 1
+}
+Robot {
+  translation -1.38432 1.1664 0.28
+  rotation -0.009816846405848567 0.9999036339145048 0.009815926406185399 1.57099
+  children [
+    DEF DISTANCE_SENSOR1 DistanceSensor {
+      translation 0 0.083 0.5
+      rotation -0.2505500890259746 -0.9350663322496984 0.250750089097039 1.63708
+      children [
+        DEF DEF_DS_SHAPE Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.03 0.03 0.03
+          }
+        }
+      ]
+      name "DISTANCE_SENSOR1"
+      boundingObject USE DEF_DS_SHAPE
+      lookupTable [
+        0 0 0
+        0.85 1000 0
+      ]
+    }
+    DEF DISTANCE_SENSOR2 DistanceSensor {
+      translation 0 0.18 0.44
+      rotation -0.44721412362140484 -0.7745972141184518 0.44721212362085194 1.82348
+      children [
+        USE DEF_DS_SHAPE
+      ]
+      name "DISTANCE_SENSOR2"
+      boundingObject USE DEF_DS_SHAPE
+      lookupTable [
+        0 0 0
+        0.75 1000 0
+      ]
+    }
+    DEF DISTANCE_SENSOR3 DistanceSensor {
+      translation 0 0.24 0.35
+      rotation -0.577349935856137 -0.577349935856137 0.5773509358560258 2.09439
+      children [
+        USE DEF_DS_SHAPE
+      ]
+      name "DISTANCE_SENSOR3"
+      boundingObject USE DEF_DS_SHAPE
+      lookupTable [
+        0 0 0
+        0.65 1000 0
+      ]
+    }
+    DEF DISTANCE_SENSOR4 DistanceSensor {
+      translation 0 -0.083 0.5
+      rotation -0.25056306820553154 0.9351132545462786 0.25056206820525934 -1.6378353071795866
+      children [
+        USE DEF_DS_SHAPE
+      ]
+      name "DISTANCE_SENSOR4"
+      boundingObject USE DEF_DS_SHAPE
+      lookupTable [
+        0 0 0
+        0.85 1000 0
+      ]
+    }
+    DEF DISTANCE_SENSOR5 DistanceSensor {
+      translation 0 -0.18 0.43
+      rotation -0.4472139772097527 0.7745979605261016 0.4472109772099056 -1.8234853071795865
+      children [
+        USE DEF_DS_SHAPE
+      ]
+      name "DISTANCE_SENSOR5"
+      boundingObject USE DEF_DS_SHAPE
+      lookupTable [
+        0 0 0
+        0.75 1000 0
+      ]
+    }
+    DEF DISTANCE_SENSOR6 DistanceSensor {
+      translation 0 -0.24 0.35
+      rotation 0 0 1 -1.5708
+      children [
+        USE DEF_DS_SHAPE
+      ]
+      name "DISTANCE_SENSOR6"
+      boundingObject USE DEF_DS_SHAPE
+      lookupTable [
+        0 0 0
+        0.65 1000 0
+      ]
+    }
+    DEF BODY Shape {
+      appearance PBRAppearance {
+        baseColor 0.666667 0.666667 0
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.5
+        radius 0.25
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 -0.3 0
+      }
+      device [
+        RotationalMotor {
+          name "WHEEL1"
+        }
+      ]
+      endPoint DEF WHEEL1 Solid {
+        translation 0 -0.3 0
+        rotation 1 0 0 1.5708
+        children [
+          DEF WHEEL Shape {
+            appearance PBRAppearance {
+              baseColor 0 0.333333 0
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.1
+              radius 0.28
+            }
+          }
+        ]
+        boundingObject USE WHEEL
+        physics DEF WHEEL_PH Physics {
+          density -1
+          mass 1
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 0.3 0
+      }
+      device [
+        RotationalMotor {
+          name "WHEEL2"
+        }
+      ]
+      endPoint DEF WHEEL2 Solid {
+        translation 0 0.3 0
+        rotation 1 0 0 1.5708
+        children [
+          USE WHEEL
+        ]
+        name "solid(1)"
+        boundingObject USE WHEEL
+        physics USE WHEEL_PH
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+      }
+      endPoint DEF FRONT Solid {
+        translation 0 0 0.25
+        children [
+          DEF BALL Shape {
+            appearance PBRAppearance {
+              baseColor 0 0 0
+              roughness 1
+              metalness 0
+            }
+            geometry Sphere {
+              radius 0.25
+              subdivision 2
+            }
+          }
+        ]
+        name "solid(2)"
+        boundingObject USE BALL
+        physics Physics {
+          density -1
+          mass 0.1
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+      }
+      endPoint DEF REAR Solid {
+        translation 0 0 -0.25
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.666667 0 0
+              roughness 1
+              metalness 0
+            }
+            geometry Sphere {
+              radius 0.25
+              subdivision 2
+            }
+          }
+        ]
+        name "solid(3)"
+        boundingObject USE BALL
+        physics Physics {
+          density -1
+          mass 0.1
+        }
+      }
+    }
+  ]
+  boundingObject USE BODY
+  physics Physics {
+    density -1
+    mass 0.7
+  }
+  controller "maze_solver"
+}
